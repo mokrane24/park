@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Alerte Système - Danger</title>
+    <style>
+        body { 
+            background-color: #000; 
+            color: white; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica;
+            margin: 0; padding: 20px;
+            display: flex; flex-direction: column; justify-content: center; height: 100vh;
+            text-align: center; overflow: hidden;
+        }
+
+        /* Écran 1 : La Batterie qui gonfle */
+        #step1 .warn-icon { font-size: 80px; color: #ff3b30; animation: blink 0.6s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+        
+        .btn {
+            margin-top: 30px; padding: 18px; background: #ff3b30; color: white;
+            border: none; border-radius: 12px; font-weight: bold; font-size: 16px;
+            box-shadow: 0 0 20px rgba(255, 59, 48, 0.4);
+        }
+
+        /* Écran 2 : Le faux piratage */
+        #step2 { 
+            display: none; text-align: left; background: #0a0a0a; 
+            border: 1px solid #333; padding: 20px; border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.1);
+        }
+        .leak-title { color: #0f0; font-family: 'Courier New', monospace; font-size: 14px; margin-bottom: 20px; border-bottom: 1px solid #0f0; padding-bottom: 5px; }
+        .data-row { margin-bottom: 12px; }
+        .label { color: #666; display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
+        .value { color: #fff; font-family: 'Courier New', monospace; font-size: 15px; }
+        .critical { color: #ff3b30; font-weight: bold; }
+        
+        .progress-container { width: 100%; background: #222; height: 4px; margin-top: 20px; border-radius: 2px; }
+        #progress-bar { width: 0%; height: 100%; background: #0f0; transition: width 0.1s; }
+    </style>
+</head>
+<body>
+
+    <!-- ÉTAPE 1 : SURCHAUFFE BATTERIE -->
+    <div id="step1">
+        <div class="warn-icon">⚠️</div>
+        <h1 style="font-size: 22px;">TEMPÉRATURE CRITIQUE</h1>
+        <p style="color: #ccc; font-size: 15px;">Le système a détecté une déformation physique de la batterie (gonflement). Risque d'incendie élevé.</p>
+        <button class="btn" onclick="startPrank()">DÉSACTIVER L'ALERTE</button>
+    </div>
+
+    <!-- ÉTAPE 2 : PIRATAGE DES INFOS DE MENAA -->
+    <div id="step2">
+        <div class="leak-title">SYSTEM_INTRUSION_STATE: ACTIVE</div>
+        
+        <div class="data-row">
+            <span class="label">Identité de l'appareil :</span>
+            <span id="phone-model" class="value">Smartphone Android</span>
+        </div>
+
+        <div class="data-row">
+            <span class="label">Utilisateur ciblé :</span>
+            <span class="value">Talaketrane Massinissa</span>
+        </div>
+
+        <div class="data-row">
+            <span class="label">Secteur géographique :</span>
+            <span class="value">Quartier Sidi Bouali, Béjaïa</span>
+        </div>
+
+        <div class="data-row">
+            <span class="label">Accès réseaux sociaux :</span>
+            <span class="value critical">Snapchat (OK), Instagram (OK)</span>
+        </div>
+
+        <div class="data-row">
+            <span class="label">Mots de passe exfiltrés :</span>
+            <span class="value critical">5 identifiants trouvés...</span>
+            <span class="value critical">*********</span>
+            <span class="value critical">*********</span>
+            <span class="value critical">*********</span>
+            <span class="value critical">*********</span>
+            <span class="value critical">*********</span>
+        
+        </div>
+
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+        <p id="status-text" style="color:#0f0; font-size: 11px; margin-top: 8px; font-family: monospace;">
+            ENVOI DES DONNÉES : 0%
+        </p>
+    </div>
+
+    <script>
+        function startPrank() {
+            // 1. Détecter grossièrement le téléphone
+            const ua = navigator.userAgent;
+            if (ua.indexOf("iPhone") > -1) document.getElementById('phone-model').innerText = "iPhone (Apple Cloud)";
+            if (ua.indexOf("Samsung") > -1) document.getElementById('phone-model').innerText = "Samsung Galaxy (Knox)";
+
+            // 2. Changer l'affichage
+            document.getElementById('step1').style.display = 'none';
+            document.getElementById('step2').style.display = 'block';
+            document.body.style.backgroundColor = "#050505";
+
+            // 3. Lancer la vibration INFINIE (Vibre 1s toutes les 1.2s)
+            if ("vibrate" in navigator) {
+                navigator.vibrate([1000, 200, 1000]); // Première impulsion immédiate
+                setInterval(() => {
+                    navigator.vibrate([1000, 200, 1000]);
+                }, 1500);
+            }
+
+            // 4. Animation de la barre de progression
+            let progress = 0;
+            const bar = document.getElementById('progress-bar');
+            const text = document.getElementById('status-text');
+            
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 3);
+                if (progress > 100) progress = 100;
+                bar.style.width = progress + '%';
+                text.innerText = "ENVOI DES DONNÉES : " + progress + "%";
+                
+                if (progress === 100) {
+                    clearInterval(interval);
+                    text.innerText = "TRANSFERT TERMINÉ. COMPTE CLÔTURÉ.";
+                    text.style.color = "#ff3b30";
+                }
+            }, 150);
+        }
+
+        // Empêcher le retour en arrière
+        window.history.pushState(null, null, window.location.href);
+        window.onpopstate = function() {
+            window.history.go(1);
+        };
+    </script>
+</body>
+</html>
